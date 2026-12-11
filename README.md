@@ -88,10 +88,11 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     description = 'description_example' # str | search description field for a term (optional)
     sort = 'created_at' # str | Parameter to sort results on (optional) (default to 'created_at')
     desc = True # bool | sort results by descending order (as opposed to ascending order) (optional)
+    user_id = 'user_id_example' # str | user id you want to filter on (optional)
 
     try:
         # GET a list of meta-analyses
-        api_response = api_instance.meta_analyses_get(nested=nested, ids=ids, page=page, page_size=page_size, name=name, search=search, description=description, sort=sort, desc=desc)
+        api_response = api_instance.meta_analyses_get(nested=nested, ids=ids, page=page, page_size=page_size, name=name, search=search, description=description, sort=sort, desc=desc, user_id=user_id)
         print("The response of ComposeApi->meta_analyses_get:\n")
         pprint(api_response)
     except ApiException as e:

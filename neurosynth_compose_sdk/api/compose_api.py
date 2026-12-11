@@ -92,6 +92,7 @@ class ComposeApi:
         description: Annotated[Optional[StrictStr], Field(description="search description field for a term")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="Parameter to sort results on")] = None,
         desc: Annotated[Optional[StrictBool], Field(description="sort results by descending order (as opposed to ascending order)")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="user id you want to filter on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -127,6 +128,8 @@ class ComposeApi:
         :type sort: str
         :param desc: sort results by descending order (as opposed to ascending order)
         :type desc: bool
+        :param user_id: user id you want to filter on
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -159,6 +162,7 @@ class ComposeApi:
             description=description,
             sort=sort,
             desc=desc,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -192,6 +196,7 @@ class ComposeApi:
         description: Annotated[Optional[StrictStr], Field(description="search description field for a term")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="Parameter to sort results on")] = None,
         desc: Annotated[Optional[StrictBool], Field(description="sort results by descending order (as opposed to ascending order)")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="user id you want to filter on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -227,6 +232,8 @@ class ComposeApi:
         :type sort: str
         :param desc: sort results by descending order (as opposed to ascending order)
         :type desc: bool
+        :param user_id: user id you want to filter on
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -259,6 +266,7 @@ class ComposeApi:
             description=description,
             sort=sort,
             desc=desc,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -292,6 +300,7 @@ class ComposeApi:
         description: Annotated[Optional[StrictStr], Field(description="search description field for a term")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="Parameter to sort results on")] = None,
         desc: Annotated[Optional[StrictBool], Field(description="sort results by descending order (as opposed to ascending order)")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="user id you want to filter on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -327,6 +336,8 @@ class ComposeApi:
         :type sort: str
         :param desc: sort results by descending order (as opposed to ascending order)
         :type desc: bool
+        :param user_id: user id you want to filter on
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -359,6 +370,7 @@ class ComposeApi:
             description=description,
             sort=sort,
             desc=desc,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -387,6 +399,7 @@ class ComposeApi:
         description,
         sort,
         desc,
+        user_id,
         _request_auth,
         _content_type,
         _headers,
@@ -445,6 +458,10 @@ class ComposeApi:
         if desc is not None:
             
             _query_params.append(('desc', desc))
+            
+        if user_id is not None:
+            
+            _query_params.append(('user_id', user_id))
             
         # process the header parameters
         # process the form parameters
