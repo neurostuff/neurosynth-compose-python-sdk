@@ -1611,7 +1611,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1629,7 +1629,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1681,7 +1681,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get_with_http_info(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1699,7 +1699,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1751,7 +1751,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get_without_preload_content(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1769,7 +1769,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
