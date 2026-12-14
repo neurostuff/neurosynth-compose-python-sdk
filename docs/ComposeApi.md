@@ -57,11 +57,11 @@ Method | HTTP request | Description
 
 
 # **agent_activity_get**
-> AgentActivityList agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+> AgentActivityList agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, channel=channel, page=page, page_size=page_size)
 
 List your agent activity
 
-The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+Your writes, newest first: by default those made with your agent tokens and API keys, and with channel=browser those made in the browser. For each, when, which record, the verified channel (agent-app, on-behalf-of, api-key or browser) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
 
 ### Example
 
@@ -96,12 +96,13 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     record_type = 'record_type_example' # str | the record's collection, as in its path (e.g. projects, studies) (optional)
     record_id = ['record_id_example'] # List[str] | one or more record ids (optional)
     push_id = 'push_id_example' # str | the Neurostore-Push header the writes carried (optional)
+    channel = ['channel_example'] # List[str] | the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses. (optional)
     page = 56 # int |  (optional)
     page_size = 56 # int |  (optional)
 
     try:
         # List your agent activity
-        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, channel=channel, page=page, page_size=page_size)
         print("The response of ComposeApi->agent_activity_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -118,6 +119,7 @@ Name | Type | Description  | Notes
  **record_type** | **str**| the record&#39;s collection, as in its path (e.g. projects, studies) | [optional] 
  **record_id** | [**List[str]**](str.md)| one or more record ids | [optional] 
  **push_id** | **str**| the Neurostore-Push header the writes carried | [optional] 
+ **channel** | [**List[str]**](str.md)| the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user&#39;s own sign-in, as the website uses. | [optional] 
  **page** | **int**|  | [optional] 
  **page_size** | **int**|  | [optional] 
 
@@ -147,7 +149,7 @@ Name | Type | Description  | Notes
 
 Summarize agent activity on records
 
-For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Browser writes are not counted, and records no agent wrote are left out. Readable without signing in.
 
 ### Example
 

@@ -53,8 +53,8 @@ class AgentActivity(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['agent-app', 'on-behalf-of', 'api-key']):
-            raise ValueError("must be one of enum values ('agent-app', 'on-behalf-of', 'api-key')")
+        if value not in set(['agent-app', 'on-behalf-of', 'api-key', 'browser']):
+            raise ValueError("must be one of enum values ('agent-app', 'on-behalf-of', 'api-key', 'browser')")
         return value
 
     model_config = ConfigDict(

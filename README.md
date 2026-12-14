@@ -82,12 +82,13 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     record_type = 'record_type_example' # str | the record's collection, as in its path (e.g. projects, studies) (optional)
     record_id = ['record_id_example'] # List[str] | one or more record ids (optional)
     push_id = 'push_id_example' # str | the Neurostore-Push header the writes carried (optional)
+    channel = ['channel_example'] # List[str] | the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses. (optional)
     page = 56 # int |  (optional)
     page_size = 56 # int |  (optional)
 
     try:
         # List your agent activity
-        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, channel=channel, page=page, page_size=page_size)
         print("The response of ComposeApi->agent_activity_get:\n")
         pprint(api_response)
     except ApiException as e:
