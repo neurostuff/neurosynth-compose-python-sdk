@@ -639,7 +639,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **meta_analysis_results_get**
-> ResultList meta_analysis_results_get(meta_analysis_id=meta_analysis_id)
+> ResultList meta_analysis_results_get(meta_analysis_id=meta_analysis_id, page=page, page_size=page_size)
 
 List meta-analysis results
 
@@ -674,10 +674,12 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
     meta_analysis_id = 'meta_analysis_id_example' # str | search for results with this meta-analysis id (optional)
+    page = 56 # int | page of results (optional)
+    page_size = 56 # int | number of elements to return on a page (optional)
 
     try:
         # List meta-analysis results
-        api_response = api_instance.meta_analysis_results_get(meta_analysis_id=meta_analysis_id)
+        api_response = api_instance.meta_analysis_results_get(meta_analysis_id=meta_analysis_id, page=page, page_size=page_size)
         print("The response of ComposeApi->meta_analysis_results_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -692,6 +694,8 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **meta_analysis_id** | **str**| search for results with this meta-analysis id | [optional] 
+ **page** | **int**| page of results | [optional] 
+ **page_size** | **int**| number of elements to return on a page | [optional] 
 
 ### Return type
 
