@@ -511,7 +511,7 @@ configuration = neurosynth_compose_sdk.Configuration(
 with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
-    job_id = 'job_id_example' # str | 
+    job_id = 'job_id_example' # str | The job's opaque id, as returned in `job_id` when the job was submitted.
 
     try:
         # Get status and logs for a meta-analysis job
@@ -529,7 +529,7 @@ with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **job_id** | **str**|  | 
+ **job_id** | **str**| The job&#39;s opaque id, as returned in &#x60;job_id&#x60; when the job was submitted. | 
 
 ### Return type
 

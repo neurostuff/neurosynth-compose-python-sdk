@@ -38,20 +38,19 @@ class TestMetaAnalysisJobResponse(unittest.TestCase):
             return MetaAnalysisJobResponse(
                 job_id = '',
                 meta_analysis_id = '',
-                artifact_prefix = '',
                 status = '',
                 status_url = '',
-                environment = '',
-                no_upload = True,
                 start_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                output = { },
+                stop_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                error = '',
                 logs = [
                     neurosynth_compose_sdk.models.meta_analysis_job_log.MetaAnalysisJobLog(
                         timestamp = 1.337, 
                         message = '', )
                     ],
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                stale = True
             )
         else:
             return MetaAnalysisJobResponse(

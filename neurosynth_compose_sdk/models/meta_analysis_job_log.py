@@ -28,8 +28,8 @@ class MetaAnalysisJobLog(BaseModel):
     """
     MetaAnalysisJobLog
     """ # noqa: E501
-    timestamp: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Epoch timestamp returned by the compose runner.")
-    message: Optional[StrictStr] = Field(default=None, description="Log message emitted by the compose runner.")
+    timestamp: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Epoch timestamp, in milliseconds, of the log event.")
+    message: Optional[StrictStr] = Field(default=None, description="The log event, as a JSON-encoded object: `message` is the event name (for example `workflow.start`), and the object may also carry `meta_analysis_id`, `result_url` and `error`. No other details of the runner's log line are returned. A log line that is only an event name is returned as that name.")
     __properties: ClassVar[List[str]] = ["timestamp", "message"]
 
     model_config = ConfigDict(
@@ -70,6 +70,11 @@ class MetaAnalysisJobLog(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if timestamp (nullable) is None
+        # and model_fields_set contains the field
+        if self.timestamp is None and "timestamp" in self.model_fields_set:
+            _dict['timestamp'] = None
+
         return _dict
 
     @classmethod

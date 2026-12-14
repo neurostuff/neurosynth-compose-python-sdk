@@ -5,18 +5,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**job_id** | **str** | Identifier returned by the compose runner service. | [optional] 
+**job_id** | **str** | Opaque identifier of the job, used to poll &#x60;/meta-analysis-jobs/{job_id}&#x60;. Treat it as an opaque string: its format is not part of the API. | [optional] 
 **meta_analysis_id** | **str** | Identifier of the meta-analysis that was submitted. | [optional] 
-**artifact_prefix** | **str** | Artifact key prefix for logs and outputs. | [optional] 
-**status** | **str** | Latest known status reported by the compose runner. | [optional] 
-**status_url** | **str** | Convenience URL for polling job status. | [optional] 
-**environment** | **str** | Deployment environment the job was submitted to. | [optional] 
-**no_upload** | **bool** | Indicates whether the upload step was skipped. | [optional] 
-**start_time** | **datetime** | Start time reported by the compose runner status endpoint. | [optional] 
-**output** | **Dict[str, object]** | Raw output payload returned by the compose runner. | [optional] 
-**logs** | [**List[MetaAnalysisJobLog]**](MetaAnalysisJobLog.md) | Aggregated log events returned by the compose runner. | [optional] 
-**created_at** | **datetime** | Timestamp when the job entry was cached. | [optional] 
-**updated_at** | **datetime** | Timestamp when the job entry was last refreshed. | [optional] 
+**status** | **str** | Latest known status of the job, such as SUBMITTED, RUNNING, SUCCEEDED, FAILED, TIMED_OUT or ABORTED. | [optional] 
+**status_url** | **str** | Path for polling this job&#39;s status. | [optional] 
+**start_time** | **datetime** | When the run started. | [optional] 
+**stop_time** | **datetime** | When the run stopped, once it has finished. | [optional] 
+**error** | **str** | A message saying why the job did not succeed, when its status is FAILED, TIMED_OUT or ABORTED; null otherwise. | [optional] 
+**logs** | [**List[MetaAnalysisJobLog]**](MetaAnalysisJobLog.md) | Log events of the run, reduced to their event names and the details listed in meta-analysis-job-log. | [optional] 
+**created_at** | **datetime** | When the job was submitted. | [optional] 
+**updated_at** | **datetime** | When the job&#39;s status was last refreshed. | [optional] 
+**stale** | **bool** | Present and true when the latest status or logs could not be fetched and the last known state is returned instead. | [optional] 
 
 ## Example
 
