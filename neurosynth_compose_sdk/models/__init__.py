@@ -14,6 +14,13 @@
 """  # noqa: E501
 
 __all__ = [
+    "AgentActivity",
+    "AgentActivityEntry",
+    "AgentActivityList",
+    "AgentActivityListMetadata",
+    "AgentActivitySummary",
+    "AgentActivitySummaryList",
+    "AgentDeclared",
     "Annotation",
     "AnnotationList",
     "AnnotationPostBody",
@@ -87,6 +94,13 @@ import typing as _typing
 
 if _typing.TYPE_CHECKING:
     # import models into model package
+    from neurosynth_compose_sdk.models.agent_activity import AgentActivity
+    from neurosynth_compose_sdk.models.agent_activity_entry import AgentActivityEntry
+    from neurosynth_compose_sdk.models.agent_activity_list import AgentActivityList
+    from neurosynth_compose_sdk.models.agent_activity_list_metadata import AgentActivityListMetadata
+    from neurosynth_compose_sdk.models.agent_activity_summary import AgentActivitySummary
+    from neurosynth_compose_sdk.models.agent_activity_summary_list import AgentActivitySummaryList
+    from neurosynth_compose_sdk.models.agent_declared import AgentDeclared
     from neurosynth_compose_sdk.models.annotation import Annotation
     from neurosynth_compose_sdk.models.annotation_list import AnnotationList
     from neurosynth_compose_sdk.models.annotation_post_body import AnnotationPostBody
@@ -159,6 +173,13 @@ else:
     from importlib import import_module
 
     _exports = {
+        "AgentActivity": ".agent_activity",
+        "AgentActivityEntry": ".agent_activity_entry",
+        "AgentActivityList": ".agent_activity_list",
+        "AgentActivityListMetadata": ".agent_activity_list_metadata",
+        "AgentActivitySummary": ".agent_activity_summary",
+        "AgentActivitySummaryList": ".agent_activity_summary_list",
+        "AgentDeclared": ".agent_declared",
         "Annotation": ".annotation",
         "AnnotationList": ".annotation_list",
         "AnnotationPostBody": ".annotation_post_body",

@@ -79,23 +79,19 @@ configuration = neurosynth_compose_sdk.Configuration(
 with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
-    nested = True # bool | show nested component instead of id (optional)
-    ids = ['ids_example'] # List[str] | choose the specific ids you wish to get (optional)
-    page = 56 # int | page of results (optional)
-    page_size = 56 # int | number of elements to return on a page (optional)
-    name = 'name_example' # str | search the name field for a term (optional)
-    search = 'imagin' # str | search for entries that contain the substring (optional)
-    description = 'description_example' # str | search description field for a term (optional)
-    sort = 'created_at' # str | Parameter to sort results on (optional) (default to 'created_at')
-    desc = True # bool | sort results by descending order (as opposed to ascending order) (optional)
+    record_type = 'record_type_example' # str | the record's collection, as in its path (e.g. projects, studies) (optional)
+    record_id = ['record_id_example'] # List[str] | one or more record ids (optional)
+    push_id = 'push_id_example' # str | the Neurostore-Push header the writes carried (optional)
+    page = 56 # int |  (optional)
+    page_size = 56 # int |  (optional)
 
     try:
-        # GET a list of meta-analyses
-        api_response = api_instance.meta_analyses_get(nested=nested, ids=ids, page=page, page_size=page_size, name=name, search=search, description=description, sort=sort, desc=desc)
-        print("The response of ComposeApi->meta_analyses_get:\n")
+        # List your agent activity
+        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+        print("The response of ComposeApi->agent_activity_get:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling ComposeApi->meta_analyses_get: %s\n" % e)
+        print("Exception when calling ComposeApi->agent_activity_get: %s\n" % e)
 
 ```
 
@@ -105,6 +101,8 @@ All URIs are relative to *https://compose.neurosynth.org/api*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ComposeApi* | [**agent_activity_get**](docs/ComposeApi.md#agent_activity_get) | **GET** /agent-activity | List your agent activity
+*ComposeApi* | [**agent_activity_summaries_get**](docs/ComposeApi.md#agent_activity_summaries_get) | **GET** /agent-activity-summaries | Summarize agent activity on records
 *ComposeApi* | [**meta_analyses_get**](docs/ComposeApi.md#meta_analyses_get) | **GET** /meta-analyses | GET a list of meta-analyses
 *ComposeApi* | [**meta_analyses_id_get**](docs/ComposeApi.md#meta_analyses_id_get) | **GET** /meta-analyses/{id} | GET meta-analysis information
 *ComposeApi* | [**meta_analyses_id_put**](docs/ComposeApi.md#meta_analyses_id_put) | **PUT** /meta-analyses/{id} | Update a meta-analysis
@@ -160,6 +158,13 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AgentActivity](docs/AgentActivity.md)
+ - [AgentActivityEntry](docs/AgentActivityEntry.md)
+ - [AgentActivityList](docs/AgentActivityList.md)
+ - [AgentActivityListMetadata](docs/AgentActivityListMetadata.md)
+ - [AgentActivitySummary](docs/AgentActivitySummary.md)
+ - [AgentActivitySummaryList](docs/AgentActivitySummaryList.md)
+ - [AgentDeclared](docs/AgentDeclared.md)
  - [Annotation](docs/Annotation.md)
  - [AnnotationList](docs/AnnotationList.md)
  - [AnnotationPostBody](docs/AnnotationPostBody.md)

@@ -4,6 +4,8 @@ All URIs are relative to *https://compose.neurosynth.org/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**agent_activity_get**](ComposeApi.md#agent_activity_get) | **GET** /agent-activity | List your agent activity
+[**agent_activity_summaries_get**](ComposeApi.md#agent_activity_summaries_get) | **GET** /agent-activity-summaries | Summarize agent activity on records
 [**meta_analyses_get**](ComposeApi.md#meta_analyses_get) | **GET** /meta-analyses | GET a list of meta-analyses
 [**meta_analyses_id_get**](ComposeApi.md#meta_analyses_id_get) | **GET** /meta-analyses/{id} | GET meta-analysis information
 [**meta_analyses_id_put**](ComposeApi.md#meta_analyses_id_put) | **PUT** /meta-analyses/{id} | Update a meta-analysis
@@ -53,6 +55,172 @@ Method | HTTP request | Description
 [**users_id_put**](ComposeApi.md#users_id_put) | **PUT** /users/{id} | Update User Information
 [**users_post**](ComposeApi.md#users_post) | **POST** /users | Create A New User
 
+
+# **agent_activity_get**
+> AgentActivityList agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+
+List your agent activity
+
+The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurosynth_compose_sdk
+from neurosynth_compose_sdk.models.agent_activity_list import AgentActivityList
+from neurosynth_compose_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://compose.neurosynth.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurosynth_compose_sdk.Configuration(
+    host = "https://compose.neurosynth.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurosynth_compose_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
+    record_type = 'record_type_example' # str | the record's collection, as in its path (e.g. projects, studies) (optional)
+    record_id = ['record_id_example'] # List[str] | one or more record ids (optional)
+    push_id = 'push_id_example' # str | the Neurostore-Push header the writes carried (optional)
+    page = 56 # int |  (optional)
+    page_size = 56 # int |  (optional)
+
+    try:
+        # List your agent activity
+        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+        print("The response of ComposeApi->agent_activity_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ComposeApi->agent_activity_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_type** | **str**| the record&#39;s collection, as in its path (e.g. projects, studies) | [optional] 
+ **record_id** | [**List[str]**](str.md)| one or more record ids | [optional] 
+ **push_id** | **str**| the Neurostore-Push header the writes carried | [optional] 
+ **page** | **int**|  | [optional] 
+ **page_size** | **int**|  | [optional] 
+
+### Return type
+
+[**AgentActivityList**](AgentActivityList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **agent_activity_summaries_get**
+> AgentActivitySummaryList agent_activity_summaries_get(record_type, record_id)
+
+Summarize agent activity on records
+
+For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurosynth_compose_sdk
+from neurosynth_compose_sdk.models.agent_activity_summary_list import AgentActivitySummaryList
+from neurosynth_compose_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://compose.neurosynth.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurosynth_compose_sdk.Configuration(
+    host = "https://compose.neurosynth.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurosynth_compose_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
+    record_type = 'record_type_example' # str | 
+    record_id = ['record_id_example'] # List[str] | 
+
+    try:
+        # Summarize agent activity on records
+        api_response = api_instance.agent_activity_summaries_get(record_type, record_id)
+        print("The response of ComposeApi->agent_activity_summaries_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ComposeApi->agent_activity_summaries_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_type** | **str**|  | 
+ **record_id** | [**List[str]**](str.md)|  | 
+
+### Return type
+
+[**AgentActivitySummaryList**](AgentActivitySummaryList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **meta_analyses_get**
 > MetaAnalysisList meta_analyses_get(nested=nested, ids=ids, page=page, page_size=page_size, name=name, search=search, description=description, sort=sort, desc=desc)

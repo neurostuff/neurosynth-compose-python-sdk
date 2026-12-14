@@ -30,6 +30,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AgentActivity",
+    "AgentActivityEntry",
+    "AgentActivityList",
+    "AgentActivityListMetadata",
+    "AgentActivitySummary",
+    "AgentActivitySummaryList",
+    "AgentDeclared",
     "Annotation",
     "AnnotationList",
     "AnnotationPostBody",
@@ -118,6 +125,13 @@ if _typing.TYPE_CHECKING:
     from neurosynth_compose_sdk.exceptions import ApiException as ApiException
     
     # import models into sdk package
+    from neurosynth_compose_sdk.models.agent_activity import AgentActivity as AgentActivity
+    from neurosynth_compose_sdk.models.agent_activity_entry import AgentActivityEntry as AgentActivityEntry
+    from neurosynth_compose_sdk.models.agent_activity_list import AgentActivityList as AgentActivityList
+    from neurosynth_compose_sdk.models.agent_activity_list_metadata import AgentActivityListMetadata as AgentActivityListMetadata
+    from neurosynth_compose_sdk.models.agent_activity_summary import AgentActivitySummary as AgentActivitySummary
+    from neurosynth_compose_sdk.models.agent_activity_summary_list import AgentActivitySummaryList as AgentActivitySummaryList
+    from neurosynth_compose_sdk.models.agent_declared import AgentDeclared as AgentDeclared
     from neurosynth_compose_sdk.models.annotation import Annotation as Annotation
     from neurosynth_compose_sdk.models.annotation_list import AnnotationList as AnnotationList
     from neurosynth_compose_sdk.models.annotation_post_body import AnnotationPostBody as AnnotationPostBody
@@ -201,6 +215,13 @@ else:
         "ApiKeyError": ".exceptions",
         "ApiAttributeError": ".exceptions",
         "ApiException": ".exceptions",
+        "AgentActivity": ".models.agent_activity",
+        "AgentActivityEntry": ".models.agent_activity_entry",
+        "AgentActivityList": ".models.agent_activity_list",
+        "AgentActivityListMetadata": ".models.agent_activity_list_metadata",
+        "AgentActivitySummary": ".models.agent_activity_summary",
+        "AgentActivitySummaryList": ".models.agent_activity_summary_list",
+        "AgentDeclared": ".models.agent_declared",
         "Annotation": ".models.annotation",
         "AnnotationList": ".models.annotation_list",
         "AnnotationPostBody": ".models.annotation_post_body",
