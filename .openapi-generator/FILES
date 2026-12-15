@@ -20,6 +20,9 @@ docs/AnnotationSnapshotSummary.md
 docs/AnnotationUpdate.md
 docs/ComposeApi.md
 docs/Corrector.md
+docs/DecisionEdit.md
+docs/DecisionEditInput.md
+docs/DecisionEditList.md
 docs/DefaultApi.md
 docs/Estimator.md
 docs/MetaAnalysesGet400Response.md
@@ -53,6 +56,7 @@ docs/ProjectList.md
 docs/ProjectMetaAnalyses.md
 docs/ProjectReturn.md
 docs/ProjectTags.md
+docs/ProjectsIdDecisionEditsPostRequest.md
 docs/ReadOnly.md
 docs/Result.md
 docs/ResultInit.md
@@ -105,6 +109,9 @@ neurosynth_compose_sdk/models/annotation_return.py
 neurosynth_compose_sdk/models/annotation_snapshot_summary.py
 neurosynth_compose_sdk/models/annotation_update.py
 neurosynth_compose_sdk/models/corrector.py
+neurosynth_compose_sdk/models/decision_edit.py
+neurosynth_compose_sdk/models/decision_edit_input.py
+neurosynth_compose_sdk/models/decision_edit_list.py
 neurosynth_compose_sdk/models/estimator.py
 neurosynth_compose_sdk/models/meta_analyses_get400_response.py
 neurosynth_compose_sdk/models/meta_analysis.py
@@ -137,6 +144,7 @@ neurosynth_compose_sdk/models/project_list.py
 neurosynth_compose_sdk/models/project_meta_analyses.py
 neurosynth_compose_sdk/models/project_return.py
 neurosynth_compose_sdk/models/project_tags.py
+neurosynth_compose_sdk/models/projects_id_decision_edits_post_request.py
 neurosynth_compose_sdk/models/read_only.py
 neurosynth_compose_sdk/models/result.py
 neurosynth_compose_sdk/models/result_init.py
@@ -187,6 +195,9 @@ test/test_annotation_snapshot_summary.py
 test/test_annotation_update.py
 test/test_compose_api.py
 test/test_corrector.py
+test/test_decision_edit.py
+test/test_decision_edit_input.py
+test/test_decision_edit_list.py
 test/test_default_api.py
 test/test_estimator.py
 test/test_meta_analyses_get400_response.py
@@ -220,6 +231,7 @@ test/test_project_list.py
 test/test_project_meta_analyses.py
 test/test_project_return.py
 test/test_project_tags.py
+test/test_projects_id_decision_edits_post_request.py
 test/test_read_only.py
 test/test_result.py
 test/test_result_init.py

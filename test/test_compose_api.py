@@ -216,6 +216,20 @@ class TestComposeApi(unittest.TestCase):
         """
         pass
 
+    def test_projects_id_decision_edits_get(self) -> None:
+        """Test case for projects_id_decision_edits_get
+
+        List a project's decision edits
+        """
+        pass
+
+    def test_projects_id_decision_edits_post(self) -> None:
+        """Test case for projects_id_decision_edits_post
+
+        Record decision edits
+        """
+        pass
+
     def test_projects_id_delete(self) -> None:
         """Test case for projects_id_delete
 

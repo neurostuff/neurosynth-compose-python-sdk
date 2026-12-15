@@ -30,6 +30,9 @@ __all__ = [
     "AnnotationSnapshotSummary",
     "AnnotationUpdate",
     "Corrector",
+    "DecisionEdit",
+    "DecisionEditInput",
+    "DecisionEditList",
     "Estimator",
     "MetaAnalysesGet400Response",
     "MetaAnalysis",
@@ -62,6 +65,7 @@ __all__ = [
     "ProjectMetaAnalyses",
     "ProjectReturn",
     "ProjectTags",
+    "ProjectsIdDecisionEditsPostRequest",
     "ReadOnly",
     "Result",
     "ResultInit",
@@ -110,6 +114,9 @@ if _typing.TYPE_CHECKING:
     from neurosynth_compose_sdk.models.annotation_snapshot_summary import AnnotationSnapshotSummary
     from neurosynth_compose_sdk.models.annotation_update import AnnotationUpdate
     from neurosynth_compose_sdk.models.corrector import Corrector
+    from neurosynth_compose_sdk.models.decision_edit import DecisionEdit
+    from neurosynth_compose_sdk.models.decision_edit_input import DecisionEditInput
+    from neurosynth_compose_sdk.models.decision_edit_list import DecisionEditList
     from neurosynth_compose_sdk.models.estimator import Estimator
     from neurosynth_compose_sdk.models.meta_analyses_get400_response import MetaAnalysesGet400Response
     from neurosynth_compose_sdk.models.meta_analysis import MetaAnalysis
@@ -142,6 +149,7 @@ if _typing.TYPE_CHECKING:
     from neurosynth_compose_sdk.models.project_meta_analyses import ProjectMetaAnalyses
     from neurosynth_compose_sdk.models.project_return import ProjectReturn
     from neurosynth_compose_sdk.models.project_tags import ProjectTags
+    from neurosynth_compose_sdk.models.projects_id_decision_edits_post_request import ProjectsIdDecisionEditsPostRequest
     from neurosynth_compose_sdk.models.read_only import ReadOnly
     from neurosynth_compose_sdk.models.result import Result
     from neurosynth_compose_sdk.models.result_init import ResultInit
@@ -189,6 +197,9 @@ else:
         "AnnotationSnapshotSummary": ".annotation_snapshot_summary",
         "AnnotationUpdate": ".annotation_update",
         "Corrector": ".corrector",
+        "DecisionEdit": ".decision_edit",
+        "DecisionEditInput": ".decision_edit_input",
+        "DecisionEditList": ".decision_edit_list",
         "Estimator": ".estimator",
         "MetaAnalysesGet400Response": ".meta_analyses_get400_response",
         "MetaAnalysis": ".meta_analysis",
@@ -221,6 +232,7 @@ else:
         "ProjectMetaAnalyses": ".project_meta_analyses",
         "ProjectReturn": ".project_return",
         "ProjectTags": ".project_tags",
+        "ProjectsIdDecisionEditsPostRequest": ".projects_id_decision_edits_post_request",
         "ReadOnly": ".read_only",
         "Result": ".result",
         "ResultInit": ".result_init",

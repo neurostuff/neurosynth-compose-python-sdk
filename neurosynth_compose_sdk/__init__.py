@@ -46,6 +46,9 @@ __all__ = [
     "AnnotationSnapshotSummary",
     "AnnotationUpdate",
     "Corrector",
+    "DecisionEdit",
+    "DecisionEditInput",
+    "DecisionEditList",
     "Estimator",
     "MetaAnalysesGet400Response",
     "MetaAnalysis",
@@ -78,6 +81,7 @@ __all__ = [
     "ProjectMetaAnalyses",
     "ProjectReturn",
     "ProjectTags",
+    "ProjectsIdDecisionEditsPostRequest",
     "ReadOnly",
     "Result",
     "ResultInit",
@@ -141,6 +145,9 @@ if _typing.TYPE_CHECKING:
     from neurosynth_compose_sdk.models.annotation_snapshot_summary import AnnotationSnapshotSummary as AnnotationSnapshotSummary
     from neurosynth_compose_sdk.models.annotation_update import AnnotationUpdate as AnnotationUpdate
     from neurosynth_compose_sdk.models.corrector import Corrector as Corrector
+    from neurosynth_compose_sdk.models.decision_edit import DecisionEdit as DecisionEdit
+    from neurosynth_compose_sdk.models.decision_edit_input import DecisionEditInput as DecisionEditInput
+    from neurosynth_compose_sdk.models.decision_edit_list import DecisionEditList as DecisionEditList
     from neurosynth_compose_sdk.models.estimator import Estimator as Estimator
     from neurosynth_compose_sdk.models.meta_analyses_get400_response import MetaAnalysesGet400Response as MetaAnalysesGet400Response
     from neurosynth_compose_sdk.models.meta_analysis import MetaAnalysis as MetaAnalysis
@@ -173,6 +180,7 @@ if _typing.TYPE_CHECKING:
     from neurosynth_compose_sdk.models.project_meta_analyses import ProjectMetaAnalyses as ProjectMetaAnalyses
     from neurosynth_compose_sdk.models.project_return import ProjectReturn as ProjectReturn
     from neurosynth_compose_sdk.models.project_tags import ProjectTags as ProjectTags
+    from neurosynth_compose_sdk.models.projects_id_decision_edits_post_request import ProjectsIdDecisionEditsPostRequest as ProjectsIdDecisionEditsPostRequest
     from neurosynth_compose_sdk.models.read_only import ReadOnly as ReadOnly
     from neurosynth_compose_sdk.models.result import Result as Result
     from neurosynth_compose_sdk.models.result_init import ResultInit as ResultInit
@@ -231,6 +239,9 @@ else:
         "AnnotationSnapshotSummary": ".models.annotation_snapshot_summary",
         "AnnotationUpdate": ".models.annotation_update",
         "Corrector": ".models.corrector",
+        "DecisionEdit": ".models.decision_edit",
+        "DecisionEditInput": ".models.decision_edit_input",
+        "DecisionEditList": ".models.decision_edit_list",
         "Estimator": ".models.estimator",
         "MetaAnalysesGet400Response": ".models.meta_analyses_get400_response",
         "MetaAnalysis": ".models.meta_analysis",
@@ -263,6 +274,7 @@ else:
         "ProjectMetaAnalyses": ".models.project_meta_analyses",
         "ProjectReturn": ".models.project_return",
         "ProjectTags": ".models.project_tags",
+        "ProjectsIdDecisionEditsPostRequest": ".models.projects_id_decision_edits_post_request",
         "ReadOnly": ".models.read_only",
         "Result": ".models.result",
         "ResultInit": ".models.result_init",

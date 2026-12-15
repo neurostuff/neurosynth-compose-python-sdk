@@ -31,6 +31,8 @@ Method | HTTP request | Description
 [**neurovault_files_id_put**](ComposeApi.md#neurovault_files_id_put) | **PUT** /neurovault-files/{id} | 
 [**neurovault_files_post**](ComposeApi.md#neurovault_files_post) | **POST** /neurovault-files | 
 [**projects_get**](ComposeApi.md#projects_get) | **GET** /projects | Your GET endpoint
+[**projects_id_decision_edits_get**](ComposeApi.md#projects_id_decision_edits_get) | **GET** /projects/{id}/decision-edits | List a project&#39;s decision edits
+[**projects_id_decision_edits_post**](ComposeApi.md#projects_id_decision_edits_post) | **POST** /projects/{id}/decision-edits | Record decision edits
 [**projects_id_delete**](ComposeApi.md#projects_id_delete) | **DELETE** /projects/{id} | 
 [**projects_id_get**](ComposeApi.md#projects_id_get) | **GET** /projects/{id} | Your GET endpoint
 [**projects_id_put**](ComposeApi.md#projects_id_put) | **PUT** /projects/{id} | 
@@ -2237,6 +2239,173 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **projects_id_decision_edits_get**
+> DecisionEditList projects_id_decision_edits_get(id, kind=kind, since=since, page=page, page_size=page_size)
+
+List a project's decision edits
+
+The changes people made in Compose to decisions a tool made on this project (a study's place on the curation board, an analysis's inclusion in a meta-analysis), oldest first. The tool reads them before its next push, keeps them, and can learn from them. Only the project's owner and admins can read them.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurosynth_compose_sdk
+from neurosynth_compose_sdk.models.decision_edit_list import DecisionEditList
+from neurosynth_compose_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://compose.neurosynth.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurosynth_compose_sdk.Configuration(
+    host = "https://compose.neurosynth.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurosynth_compose_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
+    id = 'id_example' # str | 
+    kind = ['kind_example'] # List[str] | only edits of these kinds (optional)
+    since = '2013-10-20T19:20:30+01:00' # datetime | only edits made after this time (optional)
+    page = 56 # int |  (optional)
+    page_size = 56 # int |  (optional)
+
+    try:
+        # List a project's decision edits
+        api_response = api_instance.projects_id_decision_edits_get(id, kind=kind, since=since, page=page, page_size=page_size)
+        print("The response of ComposeApi->projects_id_decision_edits_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ComposeApi->projects_id_decision_edits_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **kind** | [**List[str]**](str.md)| only edits of these kinds | [optional] 
+ **since** | **datetime**| only edits made after this time | [optional] 
+ **page** | **int**|  | [optional] 
+ **page_size** | **int**|  | [optional] 
+
+### Return type
+
+[**DecisionEditList**](DecisionEditList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **projects_id_decision_edits_post**
+> DecisionEditList projects_id_decision_edits_post(id, projects_id_decision_edits_post_request)
+
+Record decision edits
+
+Records changes a person made to decisions a tool made on this project, as the website does when the tool keeps edits (provenance.managed.keeps is "edits"). The server stamps who and when. Records are never changed or deleted: withdrawing an edit is a later edit back to the tool's value. Only the project's owner and admins can record them.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurosynth_compose_sdk
+from neurosynth_compose_sdk.models.decision_edit_list import DecisionEditList
+from neurosynth_compose_sdk.models.projects_id_decision_edits_post_request import ProjectsIdDecisionEditsPostRequest
+from neurosynth_compose_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://compose.neurosynth.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurosynth_compose_sdk.Configuration(
+    host = "https://compose.neurosynth.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurosynth_compose_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurosynth_compose_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurosynth_compose_sdk.ComposeApi(api_client)
+    id = 'id_example' # str | 
+    projects_id_decision_edits_post_request = neurosynth_compose_sdk.ProjectsIdDecisionEditsPostRequest() # ProjectsIdDecisionEditsPostRequest | 
+
+    try:
+        # Record decision edits
+        api_response = api_instance.projects_id_decision_edits_post(id, projects_id_decision_edits_post_request)
+        print("The response of ComposeApi->projects_id_decision_edits_post:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ComposeApi->projects_id_decision_edits_post: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **projects_id_decision_edits_post_request** | [**ProjectsIdDecisionEditsPostRequest**](ProjectsIdDecisionEditsPostRequest.md)|  | 
+
+### Return type
+
+[**DecisionEditList**](DecisionEditList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The recorded edits |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

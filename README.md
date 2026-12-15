@@ -129,6 +129,8 @@ Class | Method | HTTP request | Description
 *ComposeApi* | [**neurovault_files_id_put**](docs/ComposeApi.md#neurovault_files_id_put) | **PUT** /neurovault-files/{id} | 
 *ComposeApi* | [**neurovault_files_post**](docs/ComposeApi.md#neurovault_files_post) | **POST** /neurovault-files | 
 *ComposeApi* | [**projects_get**](docs/ComposeApi.md#projects_get) | **GET** /projects | Your GET endpoint
+*ComposeApi* | [**projects_id_decision_edits_get**](docs/ComposeApi.md#projects_id_decision_edits_get) | **GET** /projects/{id}/decision-edits | List a project&#39;s decision edits
+*ComposeApi* | [**projects_id_decision_edits_post**](docs/ComposeApi.md#projects_id_decision_edits_post) | **POST** /projects/{id}/decision-edits | Record decision edits
 *ComposeApi* | [**projects_id_delete**](docs/ComposeApi.md#projects_id_delete) | **DELETE** /projects/{id} | 
 *ComposeApi* | [**projects_id_get**](docs/ComposeApi.md#projects_id_get) | **GET** /projects/{id} | Your GET endpoint
 *ComposeApi* | [**projects_id_put**](docs/ComposeApi.md#projects_id_put) | **PUT** /projects/{id} | 
@@ -175,6 +177,9 @@ Class | Method | HTTP request | Description
  - [AnnotationSnapshotSummary](docs/AnnotationSnapshotSummary.md)
  - [AnnotationUpdate](docs/AnnotationUpdate.md)
  - [Corrector](docs/Corrector.md)
+ - [DecisionEdit](docs/DecisionEdit.md)
+ - [DecisionEditInput](docs/DecisionEditInput.md)
+ - [DecisionEditList](docs/DecisionEditList.md)
  - [Estimator](docs/Estimator.md)
  - [MetaAnalysesGet400Response](docs/MetaAnalysesGet400Response.md)
  - [MetaAnalysis](docs/MetaAnalysis.md)
@@ -207,6 +212,7 @@ Class | Method | HTTP request | Description
  - [ProjectMetaAnalyses](docs/ProjectMetaAnalyses.md)
  - [ProjectReturn](docs/ProjectReturn.md)
  - [ProjectTags](docs/ProjectTags.md)
+ - [ProjectsIdDecisionEditsPostRequest](docs/ProjectsIdDecisionEditsPostRequest.md)
  - [ReadOnly](docs/ReadOnly.md)
  - [Result](docs/Result.md)
  - [ResultInit](docs/ResultInit.md)
