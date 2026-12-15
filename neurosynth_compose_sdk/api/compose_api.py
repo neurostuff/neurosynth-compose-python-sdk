@@ -2244,7 +2244,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2262,7 +2262,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2314,7 +2314,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get_with_http_info(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2332,7 +2332,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2384,7 +2384,7 @@ class ComposeApi:
     @validate_call
     def meta_analysis_jobs_job_id_get_without_preload_content(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's opaque id, as returned in `job_id` when the job was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2402,7 +2402,7 @@ class ComposeApi:
 
         Retrieve the most recent status information and logs for a submitted job.
 
-        :param job_id: (required)
+        :param job_id: The job's opaque id, as returned in `job_id` when the job was submitted. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2803,6 +2803,8 @@ class ComposeApi:
     def meta_analysis_results_get(
         self,
         meta_analysis_id: Annotated[Optional[StrictStr], Field(description="search for results with this meta-analysis id")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="page of results")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(lt=30000, strict=True, ge=1)]], Field(description="number of elements to return on a page")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2821,6 +2823,10 @@ class ComposeApi:
 
         :param meta_analysis_id: search for results with this meta-analysis id
         :type meta_analysis_id: str
+        :param page: page of results
+        :type page: int
+        :param page_size: number of elements to return on a page
+        :type page_size: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2845,6 +2851,8 @@ class ComposeApi:
 
         _param = self._meta_analysis_results_get_serialize(
             meta_analysis_id=meta_analysis_id,
+            page=page,
+            page_size=page_size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2869,6 +2877,8 @@ class ComposeApi:
     def meta_analysis_results_get_with_http_info(
         self,
         meta_analysis_id: Annotated[Optional[StrictStr], Field(description="search for results with this meta-analysis id")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="page of results")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(lt=30000, strict=True, ge=1)]], Field(description="number of elements to return on a page")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2887,6 +2897,10 @@ class ComposeApi:
 
         :param meta_analysis_id: search for results with this meta-analysis id
         :type meta_analysis_id: str
+        :param page: page of results
+        :type page: int
+        :param page_size: number of elements to return on a page
+        :type page_size: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2911,6 +2925,8 @@ class ComposeApi:
 
         _param = self._meta_analysis_results_get_serialize(
             meta_analysis_id=meta_analysis_id,
+            page=page,
+            page_size=page_size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2935,6 +2951,8 @@ class ComposeApi:
     def meta_analysis_results_get_without_preload_content(
         self,
         meta_analysis_id: Annotated[Optional[StrictStr], Field(description="search for results with this meta-analysis id")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="page of results")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(lt=30000, strict=True, ge=1)]], Field(description="number of elements to return on a page")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2953,6 +2971,10 @@ class ComposeApi:
 
         :param meta_analysis_id: search for results with this meta-analysis id
         :type meta_analysis_id: str
+        :param page: page of results
+        :type page: int
+        :param page_size: number of elements to return on a page
+        :type page_size: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2977,6 +2999,8 @@ class ComposeApi:
 
         _param = self._meta_analysis_results_get_serialize(
             meta_analysis_id=meta_analysis_id,
+            page=page,
+            page_size=page_size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2996,6 +3020,8 @@ class ComposeApi:
     def _meta_analysis_results_get_serialize(
         self,
         meta_analysis_id,
+        page,
+        page_size,
         _request_auth,
         _content_type,
         _headers,
@@ -3021,6 +3047,14 @@ class ComposeApi:
         if meta_analysis_id is not None:
             
             _query_params.append(('meta_analysis_id', meta_analysis_id))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
             
         # process the header parameters
         # process the form parameters

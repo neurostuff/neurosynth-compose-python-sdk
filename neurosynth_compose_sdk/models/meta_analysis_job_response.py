@@ -30,19 +30,18 @@ class MetaAnalysisJobResponse(BaseModel):
     """
     MetaAnalysisJobResponse
     """ # noqa: E501
-    job_id: Optional[StrictStr] = Field(default=None, description="Identifier returned by the compose runner service.")
+    job_id: Optional[StrictStr] = Field(default=None, description="Opaque identifier of the job, used to poll `/meta-analysis-jobs/{job_id}`. Treat it as an opaque string: its format is not part of the API.")
     meta_analysis_id: Optional[StrictStr] = Field(default=None, description="Identifier of the meta-analysis that was submitted.")
-    artifact_prefix: Optional[StrictStr] = Field(default=None, description="Artifact key prefix for logs and outputs.")
-    status: Optional[StrictStr] = Field(default=None, description="Latest known status reported by the compose runner.")
-    status_url: Optional[StrictStr] = Field(default=None, description="Convenience URL for polling job status.")
-    environment: Optional[StrictStr] = Field(default=None, description="Deployment environment the job was submitted to.")
-    no_upload: Optional[StrictBool] = Field(default=None, description="Indicates whether the upload step was skipped.")
-    start_time: Optional[datetime] = Field(default=None, description="Start time reported by the compose runner status endpoint.")
-    output: Optional[Dict[str, Any]] = Field(default=None, description="Raw output payload returned by the compose runner.")
-    logs: Optional[List[MetaAnalysisJobLog]] = Field(default=None, description="Aggregated log events returned by the compose runner.")
-    created_at: Optional[datetime] = Field(default=None, description="Timestamp when the job entry was cached.")
-    updated_at: Optional[datetime] = Field(default=None, description="Timestamp when the job entry was last refreshed.")
-    __properties: ClassVar[List[str]] = ["job_id", "meta_analysis_id", "artifact_prefix", "status", "status_url", "environment", "no_upload", "start_time", "output", "logs", "created_at", "updated_at"]
+    status: Optional[StrictStr] = Field(default=None, description="Latest known status of the job, such as SUBMITTED, RUNNING, SUCCEEDED, FAILED, TIMED_OUT or ABORTED.")
+    status_url: Optional[StrictStr] = Field(default=None, description="Path for polling this job's status.")
+    start_time: Optional[datetime] = Field(default=None, description="When the run started.")
+    stop_time: Optional[datetime] = Field(default=None, description="When the run stopped, once it has finished.")
+    error: Optional[StrictStr] = Field(default=None, description="A message saying why the job did not succeed, when its status is FAILED, TIMED_OUT or ABORTED; null otherwise.")
+    logs: Optional[List[MetaAnalysisJobLog]] = Field(default=None, description="Log events of the run, reduced to their event names and the details listed in meta-analysis-job-log.")
+    created_at: Optional[datetime] = Field(default=None, description="When the job was submitted.")
+    updated_at: Optional[datetime] = Field(default=None, description="When the job's status was last refreshed.")
+    stale: Optional[StrictBool] = Field(default=None, description="Present and true when the latest status or logs could not be fetched and the last known state is returned instead.")
+    __properties: ClassVar[List[str]] = ["job_id", "meta_analysis_id", "status", "status_url", "start_time", "stop_time", "error", "logs", "created_at", "updated_at", "stale"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,10 +97,20 @@ class MetaAnalysisJobResponse(BaseModel):
         if self.start_time is None and "start_time" in self.model_fields_set:
             _dict['start_time'] = None
 
-        # set to None if output (nullable) is None
+        # set to None if stop_time (nullable) is None
         # and model_fields_set contains the field
-        if self.output is None and "output" in self.model_fields_set:
-            _dict['output'] = None
+        if self.stop_time is None and "stop_time" in self.model_fields_set:
+            _dict['stop_time'] = None
+
+        # set to None if error (nullable) is None
+        # and model_fields_set contains the field
+        if self.error is None and "error" in self.model_fields_set:
+            _dict['error'] = None
+
+        # set to None if logs (nullable) is None
+        # and model_fields_set contains the field
+        if self.logs is None and "logs" in self.model_fields_set:
+            _dict['logs'] = None
 
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field
@@ -127,16 +136,15 @@ class MetaAnalysisJobResponse(BaseModel):
         _obj = cls.model_validate({
             "job_id": obj.get("job_id"),
             "meta_analysis_id": obj.get("meta_analysis_id"),
-            "artifact_prefix": obj.get("artifact_prefix"),
             "status": obj.get("status"),
             "status_url": obj.get("status_url"),
-            "environment": obj.get("environment"),
-            "no_upload": obj.get("no_upload"),
             "start_time": obj.get("start_time"),
-            "output": obj.get("output"),
+            "stop_time": obj.get("stop_time"),
+            "error": obj.get("error"),
             "logs": [MetaAnalysisJobLog.from_dict(_item) for _item in obj["logs"]] if obj.get("logs") is not None else None,
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "stale": obj.get("stale")
         })
         return _obj
 
