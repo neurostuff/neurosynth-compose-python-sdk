@@ -1,6 +1,6 @@
 # DecisionEditInput
 
-One change a person made to a decision a tool made. For kind study, item is {stub_id, pmid} and before/after are the record's place on the curation board ({column_id, column, exclusion_tag_id, exclusion}). For kind analysis, item is {analysis_id, study_id, column} and before/after are {included}. item, before and after are at most 2 KB each.
+One change a person made to a decision a tool made. For kind study, item is {stub_id, pmid} and before/after are the record's place on the curation board ({column_id, column, exclusion_tag_id, exclusion}). For kind analysis, item is {analysis_id, study_id, column, analysis_name, pmid} (the name and the study's PMID find the analysis again after its study is cloned) and before/after are {included}. item, before and after are at most 2 KB each.
 
 ## Properties
 

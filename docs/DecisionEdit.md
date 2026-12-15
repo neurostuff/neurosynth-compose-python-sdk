@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **id** | **int** |  | [optional] 
 **project_id** | **str** |  | [optional] 
 **user_id** | **str** | who made the edit; served only to that person | [optional] 
+**username** | **str** | the username of who made the edit | [optional] 
+**channel** | **str** | the verified channel of the request that recorded the edit: browser for the website (a person&#39;s edit), or an agent&#39;s. A tool learns only from a person&#39;s edits. | [optional] 
 **created_at** | **datetime** |  | [optional] 
 
 ## Example

@@ -39,14 +39,26 @@ class DecisionEdit(BaseModel):
     id: Optional[StrictInt] = None
     project_id: Optional[StrictStr] = None
     user_id: Optional[StrictStr] = Field(default=None, description="who made the edit; served only to that person")
+    username: Optional[StrictStr] = Field(default=None, description="the username of who made the edit")
+    channel: Optional[StrictStr] = Field(default=None, description="the verified channel of the request that recorded the edit: browser for the website (a person's edit), or an agent's. A tool learns only from a person's edits.")
     created_at: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["kind", "item", "before", "after", "decided_by", "note", "id", "project_id", "user_id", "created_at"]
+    __properties: ClassVar[List[str]] = ["kind", "item", "before", "after", "decided_by", "note", "id", "project_id", "user_id", "username", "channel", "created_at"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['study', 'analysis']):
             raise ValueError("must be one of enum values ('study', 'analysis')")
+        return value
+
+    @field_validator('channel')
+    def channel_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['browser', 'agent-app', 'on-behalf-of', 'api-key']):
+            raise ValueError("must be one of enum values ('browser', 'agent-app', 'on-behalf-of', 'api-key')")
         return value
 
     model_config = ConfigDict(
@@ -107,6 +119,16 @@ class DecisionEdit(BaseModel):
         if self.user_id is None and "user_id" in self.model_fields_set:
             _dict['user_id'] = None
 
+        # set to None if username (nullable) is None
+        # and model_fields_set contains the field
+        if self.username is None and "username" in self.model_fields_set:
+            _dict['username'] = None
+
+        # set to None if channel (nullable) is None
+        # and model_fields_set contains the field
+        if self.channel is None and "channel" in self.model_fields_set:
+            _dict['channel'] = None
+
         return _dict
 
     @classmethod
@@ -128,6 +150,8 @@ class DecisionEdit(BaseModel):
             "id": obj.get("id"),
             "project_id": obj.get("project_id"),
             "user_id": obj.get("user_id"),
+            "username": obj.get("username"),
+            "channel": obj.get("channel"),
             "created_at": obj.get("created_at")
         })
         return _obj

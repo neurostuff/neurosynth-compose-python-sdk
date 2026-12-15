@@ -45,6 +45,8 @@ class TestDecisionEdit(unittest.TestCase):
                 id = 56,
                 project_id = '',
                 user_id = '',
+                username = '',
+                channel = 'browser',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
